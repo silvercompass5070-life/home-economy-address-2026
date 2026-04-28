@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 가계 경제 현주소와 5070 대응 전략 | 노후나침반</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+:root{--bl:#1a3a6b;--bl2:#2563c4;--blp:#e8f0fe;--wh:#fff;--bk:#111;--gm:#555;--gl:#f5f5f5;--rd:#e53e3e;--gn:#2f855a;--or:#dd6b20;--r:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:#f0f4f8;color:var(--bk);}
+.hd{background:linear-gradient(135deg,var(--bl) 0%,var(--bl2) 100%);padding:28px 18px 22px;text-align:center;overflow:hidden;position:relative;}
+.hd::before{content:'';position:absolute;top:-40px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06);}
+.hbg{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:900;letter-spacing:1.5px;padding:3px 12px;border-radius:20px;margin-bottom:10px;}
+.hd h1{font-size:clamp(17px,4.5vw,24px);font-weight:900;color:#fff;line-height:1.4;margin-bottom:6px;}
+.hd h1 em{color:#93c5fd;font-style:normal;}
+.hd p{color:rgba(255,255,255,.6);font-size:11px;}
+.tw{background:var(--bl);border-bottom:2px solid #2a4a8b;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:0 auto;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;padding:11px 13px 9px;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;text-align:center;}
+.tab.on{color:#93c5fd;border-bottom-color:#93c5fd;}
+.tab .ti{font-size:14px;display:block;margin-bottom:2px;}
+.pn{display:none;max-width:760px;margin:0 auto;padding:16px 13px 70px;}
+.pn.on{display:block;animation:fi .22s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cd{background:var(--wh);border-radius:var(--r);padding:17px 15px;margin-bottom:13px;box-shadow:0 2px 12px rgba(26,58,107,.08);}
+.ct{font-size:13px;font-weight:900;color:var(--bk);margin-bottom:13px;border-left:4px solid var(--bl2);padding-left:9px;line-height:1.4;}
+/* KEY NUMBERS */
+.k3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.kn{background:var(--bl);border-radius:9px;padding:13px 7px;text-align:center;}
+.kn.alt{background:var(--blp);border:2px solid var(--bl2);}
+.kv{font-size:18px;font-weight:900;color:#93c5fd;line-height:1.1;}
+.kn.alt .kv{color:var(--bl2);}
+.kl{font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.4;}
+.kn.alt .kl{color:var(--gm);}
+/* COMPARE */
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.cmpbox{border-radius:9px;padding:13px;}
+.cmpbox.bad{background:#fff5f5;border:2px solid #feb2b2;}
+.cmpbox.good{background:var(--blp);border:2px solid var(--bl2);}
+.cmpbox .cv{font-size:22px;font-weight:900;margin-bottom:4px;}
+.cmpbox.bad .cv{color:var(--rd);}
+.cmpbox.good .cv{color:var(--bl2);}
+.cmpbox .ct2{font-size:12px;font-weight:700;margin-bottom:4px;}
+.cmpbox .cd2{font-size:11px;color:var(--gm);line-height:1.5;}
+/* STRATEGY CARDS */
+.strat{display:flex;flex-direction:column;gap:10px;}
+.sitem{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--gl);border-radius:9px;border-left:4px solid var(--bl2);}
+.snum{width:28px;height:28px;background:var(--bl2);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;margin-top:1px;}
+.sbody{}
+.stitle{font-size:13px;font-weight:900;margin-bottom:4px;color:var(--bl);}
+.sdesc{font-size:11px;color:var(--gm);line-height:1.5;}
+.sdesc strong{color:var(--bl2);}
+/* CALC */
+.cr{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.cl{font-size:12px;font-weight:700;min-width:90px;}
+.ci{flex:1;padding:9px 12px;border:2px solid #e2e8f0;border-radius:7px;font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s;}
+.ci:focus{border-color:var(--bl2);}
+.cu{font-size:11px;color:var(--gm);min-width:28px;}
+.cbtn{width:100%;padding:12px;background:var(--bl2);color:#fff;border:none;border-radius:9px;font-size:14px;font-weight:900;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;margin-top:3px;}
+.cbtn:hover{background:var(--bl);transform:translateY(-1px);}
+.crs{background:var(--blp);border:2px solid var(--bl2);border-radius:9px;padding:13px;margin-top:11px;display:none;}
+.crs.on{display:block;}
+.rr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.rr:last-child{margin-bottom:0;}
+.rl{font-size:11px;color:var(--gm);}
+.rv{font-size:12px;font-weight:700;color:var(--bl2);}
+.rdv{border:none;border-top:1px dashed #bee3f8;margin:7px 0;}
+.vrd{margin-top:9px;padding:9px 11px;border-radius:7px;font-size:12px;font-weight:700;line-height:1.5;text-align:center;}
+.vs{background:#c6f6d5;color:var(--gn);}
+.vw{background:#fed7aa;color:var(--or);}
+.vd{background:#fed7d7;color:var(--rd);}
+/* PERCENTAGE BAR */
+.pbar-wrap{margin-bottom:12px;}
+.pbar-label{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;font-weight:700;}
+.pbar{height:14px;border-radius:7px;background:#e2e8f0;overflow:hidden;position:relative;}
+.pbar-fill{height:100%;border-radius:7px;transition:width 1s ease;}
+/* TABLE */
+.tb{width:100%;border-collapse:collapse;font-size:11px;}
+.tb th{background:var(--bl);color:#fff;padding:8px 9px;text-align:left;font-weight:700;}
+.tb td{padding:8px 9px;border-bottom:1px solid #e2e8f0;color:var(--bk);}
+.tb tr:nth-child(even) td{background:var(--gl);}
+.tb .bad{color:var(--rd);font-weight:700;}
+.tb .good{color:var(--gn);font-weight:700;}
+/* CHECKLIST */
+.ck{display:flex;flex-direction:column;gap:7px;}
+.ci2{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;background:var(--wh);border-radius:9px;border:2px solid #e2e8f0;cursor:pointer;transition:all .2s;}
+.ci2.on{background:var(--blp);border-color:var(--bl2);}
+.cb2{width:20px;height:20px;border:2px solid #ccc;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;transition:all .2s;}
+.ci2.on .cb2{background:var(--bl2);border-color:var(--bl2);color:#fff;}
+.cx{font-size:12px;line-height:1.5;flex:1;color:var(--gm);}
+.ci2.on .cx{font-weight:700;color:var(--bk);}
+.pr{font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;flex-shrink:0;margin-top:2px;white-space:nowrap;}
+.pr-r{background:#fed7d7;color:var(--rd);}
+.pr-o{background:#fed7aa;color:var(--or);}
+.pr-b{background:var(--blp);color:var(--bl2);}
+.sc{text-align:center;padding:15px;background:var(--bl);border-radius:11px;margin-top:11px;display:none;}
+.sn{font-size:36px;font-weight:900;color:#93c5fd;}
+.sl{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;}
+.al{display:flex;flex-direction:column;gap:7px;}
+.ai{display:flex;gap:9px;align-items:flex-start;padding:13px;background:var(--wh);border-radius:9px;border:2px solid #e2e8f0;cursor:pointer;transition:all .2s;}
+.ai.on{background:var(--blp);border-color:var(--bl2);}
+.ac{width:21px;height:21px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .2s;margin-top:1px;}
+.ai.on .ac{background:var(--bl2);border-color:var(--bl2);color:#fff;}
+.at{font-size:12px;line-height:1.6;color:var(--gm);}
+.ai.on .at{font-weight:700;color:var(--bk);}
+.ba{display:block;text-align:center;background:var(--bl2);color:#fff;padding:15px;border-radius:11px;font-size:13px;font-weight:900;text-decoration:none;margin-top:18px;box-shadow:0 4px 16px rgba(37,99,196,.3);transition:all .2s;}
+.ba:hover{background:var(--bl);transform:translateY(-2px);}
+.wb{background:#fffbeb;border:1px solid #f6e05e;border-radius:9px;padding:11px;font-size:11px;color:#744210;line-height:1.6;margin-top:10px;}
+.gb{background:#f0fff4;border:1px solid #9ae6b4;border-radius:9px;padding:11px;font-size:11px;color:#276749;line-height:1.6;margin-top:10px;}
+.rb{background:#fff5f5;border:1px solid #feb2b2;border-radius:9px;padding:11px;font-size:11px;color:#822727;line-height:1.6;margin-top:10px;}
+@media(max-width:400px){.k3{grid-template-columns:1fr;}.cmp2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="hbg">노후나침반 | 5070 자산 관리 마스터 리포트</div>
+  <h1>2026 대한민국 가계 경제<br><em>현주소와 시니어 대응 전략</em></h1>
+  <p>성장형 자산 → 소득형 자산으로의 위대한 전환 | 노후 현금 흐름 설계 가이드</p>
+</div>
+<div class="tw">
+  <div class="tabs">
+    <div class="tab on" onclick="go(0)"><span class="ti">📊</span>현주소</div>
+    <div class="tab" onclick="go(1)"><span class="ti">⚠️</span>위기진단</div>
+    <div class="tab" onclick="go(2)"><span class="ti">🧮</span>계산기</div>
+    <div class="tab" onclick="go(3)"><span class="ti">🎯</span>3대전략</div>
+    <div class="tab" onclick="go(4)"><span class="ti">📈</span>자산비교</div>
+    <div class="tab" onclick="go(5)"><span class="ti">✅</span>실천체크</div>
+  </div>
+</div>
+
+<!-- 탭0: 현주소 -->
+<div class="pn on" id="p0">
+  <div class="cd">
+    <div class="ct">📊 2026 가계 자산 핵심 숫자</div>
+    <div class="k3">
+      <div class="kn"><div class="kv">5억 6,678만</div><div class="kl">가구 평균 자산<br>(총액)</div></div>
+      <div class="kn"><div class="kv">4억 7,144만</div><div class="kl">가구 평균<br>순자산</div></div>
+      <div class="kn"><div class="kv">9,534만</div><div class="kl">가구 평균<br>부채</div></div>
+    </div>
+    <div class="wb" style="margin-top:10px;">⚠️ 평균의 함정: 진짜 중앙값(Median)은 <strong>2억 4,000만 원</strong> — 순자산 3억 미만 가구가 57%를 차지합니다</div>
+  </div>
+  <div class="cd">
+    <div class="ct">📉 자산 불평등 심화 — 지니계수 역대 최고</div>
+    <div class="k3" style="margin-bottom:12px;">
+      <div class="kn alt"><div class="kv">0.625</div><div class="kl">자산 지니계수<br>(역대 최고치)</div></div>
+      <div class="kn alt"><div class="kv">34.8억↑</div><div class="kl">상위 1%<br>커트라인</div></div>
+      <div class="kn alt"><div class="kv">10.5억↑</div><div class="kl">상위 10%<br>커트라인</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🏠 부동산 편중 국제 비교</div>
+    <div class="pbar-wrap">
+      <div class="pbar-label"><span>🇰🇷 대한민국</span><span style="color:var(--rd);font-size:13px;">75.8%</span></div>
+      <div class="pbar"><div class="pbar-fill" style="width:75.8%;background:linear-gradient(90deg,#e53e3e,#fc8181);"></div></div>
+    </div>
+    <div class="pbar-wrap">
+      <div class="pbar-label"><span>🇺🇸 미국</span><span style="color:var(--gn);font-size:13px;">32.0%</span></div>
+      <div class="pbar"><div class="pbar-fill" style="width:32%;background:linear-gradient(90deg,#2f855a,#68d391);"></div></div>
+    </div>
+    <div class="pbar-wrap" style="margin-bottom:0;">
+      <div class="pbar-label"><span>🇯🇵 일본</span><span style="color:var(--bl2);font-size:13px;">36.0%</span></div>
+      <div class="pbar"><div class="pbar-fill" style="width:36%;background:linear-gradient(90deg,var(--bl),var(--bl2));"></div></div>
+    </div>
+    <div class="rb">🚨 부동산 가격 하락 시 전체 노후 자금 붕괴 위험 — '집만 있고 현금은 없는' 구조에서 벗어나야 합니다</div>
+  </div>
+  <div class="cd">
+    <div class="ct">👥 연령대별 자산·부채 현황</div>
+    <table class="tb">
+      <thead><tr><th>연령대</th><th>평균 순자산</th><th>평균 부채</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td><strong>50대</strong></td><td class="good">5억 5,161만</td><td class="bad">1억 2,715만</td><td>자산+부채 동시 정점</td></tr>
+        <tr><td><strong>60대↑</strong></td><td>—</td><td>부채 34.8% 보유</td><td>파산 신청 45%</td></tr>
+        <tr><td><strong>전체</strong></td><td>4억 7,144만</td><td>9,534만</td><td>중앙값 2억 4,000만</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 탭1: 위기 진단 -->
+<div class="pn" id="p1">
+  <div class="cd">
+    <div class="ct">⏰ 치명적인 6년의 소득 절벽</div>
+    <div class="cmp2">
+      <div class="cmpbox bad"><div class="ct2">실제 은퇴 연령</div><div class="cv">62.7세</div><div class="cd2">몸이 버티지 못하거나 회사가 내보내는 현실적인 은퇴 나이</div></div>
+      <div class="cmpbox good"><div class="ct2">예상 은퇴 연령</div><div class="cv">68.6세</div><div class="cd2">본인이 생각한 은퇴 나이 — 현실과 6년의 갭이 발생</div></div>
+    </div>
+    <div class="wb">⚠️ 이 6년간의 소득 절벽을 어떻게 버텨내느냐가 성공적인 노후 설계의 핵심 성패를 가릅니다</div>
+  </div>
+  <div class="cd">
+    <div class="ct">💸 월 120만 원 현금 흐름 적자</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f0fff4;border:2px solid #9ae6b4;border-radius:8px;">
+        <div><div style="font-size:11px;color:var(--gm);">희망 노후 생활비 (월)</div><div style="font-size:18px;font-weight:900;color:var(--gn);">350만 원</div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#fff5f5;border:2px solid #feb2b2;border-radius:8px;">
+        <div><div style="font-size:11px;color:var(--gm);">실제 수급 가능액 (월)</div><div style="font-size:18px;font-weight:900;color:var(--rd);">230만 원</div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--bl);border-radius:8px;">
+        <div style="font-size:12px;color:#93c5fd;font-weight:700;">매월 현금 흐름 적자</div>
+        <div style="font-size:24px;font-weight:900;color:#fff;">120만 원 부족</div>
+      </div>
+    </div>
+    <div style="background:var(--gl);border-radius:8px;padding:11px;font-size:11px;color:var(--gm);line-height:1.6;">
+      은퇴 후 총 필요 생활비 (30년): <strong>약 12억 6,000만 원</strong><br>
+      국민연금 월 평균 수령액: <strong>68만 원</strong> (최저 생계비조차 부족한 수준)
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">📉 노인 빈곤율 40% — 국가 시스템의 한계</div>
+    <div style="text-align:center;padding:20px 0 10px;">
+      <div style="font-size:13px;color:var(--gm);margin-bottom:6px;">OECD 노인 빈곤율 압도적 1위</div>
+      <div style="font-size:52px;font-weight:900;color:var(--rd);">40%</div>
+      <div style="font-size:12px;color:var(--gm);margin-top:4px;">65세 이상 인구의 37.7~40%가 상대적 빈곤 상태<br>(여성 노인은 43% 이상으로 더욱 심각)</div>
+    </div>
+    <div class="rb">🚨 더 이상 국가 시스템에만 의존할 수 없습니다. 자산의 성격을 근본적으로 바꿔야 할 골든타임입니다.</div>
+  </div>
+</div>
+
+<!-- 탭2: 계산기 -->
+<div class="pn" id="p2">
+  <div class="cd">
+    <div class="ct">🧮 내 노후 현금 흐름 적자 계산기</div>
+    <p style="font-size:12px;color:var(--gm);margin-bottom:13px;line-height:1.6;">월 희망 생활비와 수급 가능액을 입력하면 매달 필요한 추가 현금 흐름과 총 필요 자금을 계산합니다.</p>
+    <div class="cr"><span class="cl">희망 월 생활비</span><input class="ci" id="c1" type="number" placeholder="350" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">국민연금 예상</span><input class="ci" id="c2" type="number" placeholder="100" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">기타 월 수입</span><input class="ci" id="c3" type="number" placeholder="0" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">노후 기간</span><input class="ci" id="c4" type="number" placeholder="30" min="1"><span class="cu">년</span></div>
+    <button class="cbtn" onclick="calcFlow()">노후 현금 흐름 계산하기</button>
+    <div class="crs" id="rF">
+      <div class="rr"><span class="rl">희망 월 생활비</span><span class="rv" id="rF1"></span></div>
+      <div class="rr"><span class="rl">월 수입 합계</span><span class="rv" id="rF2"></span></div>
+      <div class="rdv"></div>
+      <div class="rr"><span class="rl" style="font-weight:700;">월 현금 흐름 적자</span><span class="rv" id="rF3" style="font-size:16px;"></span></div>
+      <div class="rr"><span class="rl">총 필요 추가 자금</span><span class="rv" id="rF4" style="font-size:14px;"></span></div>
+      <div class="vrd" id="vF"></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🧮 부동산 편중도 진단기</div>
+    <p style="font-size:12px;color:var(--gm);margin-bottom:13px;line-height:1.6;">내 자산 구성을 입력하면 부동산 편중도를 진단하고 권장 조정 방향을 안내합니다.</p>
+    <div class="cr"><span class="cl">부동산 자산</span><input class="ci" id="d1" type="number" placeholder="0" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">금융 자산</span><input class="ci" id="d2" type="number" placeholder="0" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">기타 자산</span><input class="ci" id="d3" type="number" placeholder="0" min="0"><span class="cu">만 원</span></div>
+    <button class="cbtn" onclick="calcRE()">부동산 편중도 진단하기</button>
+    <div class="crs" id="rR">
+      <div class="rr"><span class="rl">총 자산</span><span class="rv" id="rR1"></span></div>
+      <div class="rr"><span class="rl">부동산 비중</span><span class="rv" id="rR2" style="font-size:15px;"></span></div>
+      <div class="rr"><span class="rl">금융 자산 비중</span><span class="rv" id="rR3"></span></div>
+      <div class="pbar-wrap" style="margin-top:10px;" id="rRbar" style="display:none;"></div>
+      <div class="vrd" id="vR"></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🧮 주택연금 예상 수령액 계산기</div>
+    <p style="font-size:12px;color:var(--gm);margin-bottom:13px;line-height:1.6;">주택 가격과 신청 연령을 입력하면 주택연금 예상 월 수령액을 추정합니다. (참고용 추정치)</p>
+    <div class="cr"><span class="cl">주택 공시가격</span><input class="ci" id="h1" type="number" placeholder="30000" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">신청 연령</span><input class="ci" id="h2" type="number" placeholder="65" min="55" max="90"><span class="cu">세</span></div>
+    <button class="cbtn" onclick="calcHR()">주택연금 추정 계산하기</button>
+    <div class="crs" id="rH">
+      <div class="rr"><span class="rl">주택 공시가격</span><span class="rv" id="rH1"></span></div>
+      <div class="rr"><span class="rl">신청 연령</span><span class="rv" id="rH2"></span></div>
+      <div class="rdv"></div>
+      <div class="rr"><span class="rl" style="font-weight:700;">예상 월 수령액 (추정)</span><span class="rv" id="rHr" style="font-size:16px;"></span></div>
+      <div class="vrd" id="vH"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭3: 3대 전략 -->
+<div class="pn" id="p3">
+  <div class="cd">
+    <div class="ct">🎯 시니어 현금 흐름 3대 전략</div>
+    <div class="strat">
+      <div class="sitem">
+        <div class="snum">1</div>
+        <div class="sbody">
+          <div class="stitle">부동산의 유동화 — 주택연금</div>
+          <div class="sdesc">집 담보로 국가가 <strong>평생 연금 지급 보장</strong>. 집값이 떨어져도 약속된 금액 유지. 부부 중 한 명 사망해도 동일 금액. 집값이 남으면 자녀 상속도 가능.</div>
+        </div>
+      </div>
+      <div class="sitem">
+        <div class="snum">2</div>
+        <div class="sbody">
+          <div class="stitle">금융 자산 재편 — 배당형 ETF</div>
+          <div class="sdesc">주식(한국·미국) + 채권 + 금에 분산 투자하여 <strong>연 7~10% 기대 수익률</strong>로 제2의 월급 창출. 매월·분기별 배당금으로 안정적인 현금 흐름 확보.</div>
+        </div>
+      </div>
+      <div class="sitem">
+        <div class="snum">3</div>
+        <div class="sbody">
+          <div class="stitle">3층 연금 구조 완성 — IRP·연금저축</div>
+          <div class="sdesc">1층 국민연금(기초) + 2층 퇴직연금(표준) + 3층 개인연금(여유). <strong>IRP·연금저축 연 900만 원 세액공제</strong>. 50대부터 한도 채워 납입해도 늦지 않음.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">💡 자산 문해력 3가지 핵심</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="padding:12px 14px;background:var(--blp);border-radius:8px;border-left:4px solid var(--bl2);">
+        <div style="font-size:13px;font-weight:900;color:var(--bl);margin-bottom:4px;">📉 인플레이션 방어</div>
+        <div style="font-size:11px;color:var(--gm);line-height:1.5;">물가 상승에 따른 화폐 가치 하락을 극복. 예금 이자만으로는 인플레이션을 이길 수 없습니다.</div>
+      </div>
+      <div style="padding:12px 14px;background:#f0fff4;border-radius:8px;border-left:4px solid var(--gn);">
+        <div style="font-size:13px;font-weight:900;color:var(--gn);margin-bottom:4px;">🛡️ 세금 최적화</div>
+        <div style="font-size:11px;color:var(--gm);line-height:1.5;">비과세 및 분리과세를 통한 실질 수익 보존. 세금이 줄어드는 만큼 실제 손에 쥐는 돈이 늘어납니다.</div>
+      </div>
+      <div style="padding:12px 14px;background:#fffbeb;border-radius:8px;border-left:4px solid #d69e2e;">
+        <div style="font-size:13px;font-weight:900;color:#744210;margin-bottom:4px;">📈 복리의 마법</div>
+        <div style="font-size:11px;color:var(--gm);line-height:1.5;">시간과 수익률이 결합된 자산의 기하급수적 팽창. 일찍 시작할수록 복리 효과는 극대화됩니다.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">⚠️ 자영업자 특별 주의보</div>
+    <div class="cmp2">
+      <div style="background:#fff5f5;border:2px solid #feb2b2;border-radius:9px;padding:13px;text-align:center;">
+        <div style="font-size:11px;color:var(--gm);margin-bottom:4px;">자영업자 평균 자산</div>
+        <div style="font-size:22px;font-weight:900;color:var(--bk);">7억 원</div>
+        <div style="font-size:11px;color:var(--rd);font-weight:700;margin-top:4px;">부채도 1.6억</div>
+      </div>
+      <div style="background:var(--blp);border:2px solid var(--bl2);border-radius:9px;padding:13px;">
+        <div style="font-size:12px;font-weight:900;color:var(--bl2);margin-bottom:6px;">생존 전략 (분리 원칙)</div>
+        <div style="font-size:11px;color:var(--gm);line-height:1.5;">사업 소득을 전액 재투자 ❌<br>일정 비율을 반드시 경영과 무관한 <strong>'소득형 금융 자산'</strong>으로 이전 ✅</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭4: 자산 비교 -->
+<div class="pn" id="p4">
+  <div class="cd">
+    <div class="ct">🔄 성장형 vs 소득형 자산 비교</div>
+    <div class="cmp2" style="margin-bottom:12px;">
+      <div style="background:var(--gl);border:2px solid #ccc;border-radius:9px;padding:14px;text-align:center;opacity:.7;">
+        <div style="font-size:14px;font-weight:900;color:var(--gm);margin-bottom:6px;">성장형 자산</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gm);">(시세 차익)</div>
+        <div style="font-size:11px;color:#999;margin-top:8px;line-height:1.5;">부동산·성장주<br>팔기 전 현금 없음<br>세금·유지비 발생</div>
+        <div style="margin-top:8px;font-size:20px;">→</div>
+      </div>
+      <div style="background:var(--bl);border:2px solid var(--bl2);border-radius:9px;padding:14px;text-align:center;">
+        <div style="font-size:14px;font-weight:900;color:#93c5fd;margin-bottom:6px;">소득형 자산 ⭐</div>
+        <div style="font-size:13px;font-weight:700;color:var(--wh);">(월급·배당)</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.5;">주택연금·배당ETF·연금<br>매달 현금 창출<br>인플레이션 방어</div>
+        <div style="margin-top:8px;font-size:13px;color:#93c5fd;font-weight:700;">2026년 정답</div>
+      </div>
+    </div>
+    <div class="gb">✅ 과거의 정답이었던 '성장형 자산(시세 차익)'의 시대는 끝났습니다. 60대 이후 삶의 존엄성은 내 통장에 꽂히는 '매달의 현금'에 달려 있습니다.</div>
+  </div>
+  <div class="cd">
+    <div class="ct">📊 상위 1% vs 일반 가구 자산 관리 비교</div>
+    <table class="tb">
+      <thead><tr><th>구분</th><th>일반 가구</th><th>상위 1%</th></tr></thead>
+      <tbody>
+        <tr><td>소득 증가 시</td><td class="bad">소비도 증가</td><td class="good">소비 오히려 감소(27.7%)</td></tr>
+        <tr><td>자산 구성</td><td class="bad">부동산 편중</td><td class="good">하이브리드 포트폴리오</td></tr>
+        <tr><td>지출 통제</td><td class="bad">세금 등 비소비지출 대응 미흡</td><td class="good">철저한 비소비지출 방어</td></tr>
+        <tr><td>현금 흐름</td><td class="bad">노동 소득 의존</td><td class="good">재산 소득 창출</td></tr>
+        <tr><td>저축·투자</td><td class="bad">여력 부족</td><td class="good">여력 극대화</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cd">
+    <div class="ct">🏦 노후 현금 흐름 원천 비교</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:#fff5f5;border-radius:8px;border-left:4px solid var(--rd);">
+        <div><div style="font-size:12px;font-weight:700;color:var(--rd);">국민연금만 의존</div><div style="font-size:11px;color:var(--gm);">월 평균 68만 원 — 최저 생계비조차 부족</div></div>
+        <div style="font-size:18px;font-weight:900;color:var(--rd);">❌</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:#fffbeb;border-radius:8px;border-left:4px solid #d69e2e;">
+        <div><div style="font-size:12px;font-weight:700;color:#744210;">주택연금 추가</div><div style="font-size:11px;color:var(--gm);">3억 집 기준 약 80~120만 원 추가</div></div>
+        <div style="font-size:18px;font-weight:900;color:#d69e2e);">➕</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:#f0fff4;border-radius:8px;border-left:4px solid var(--gn);">
+        <div><div style="font-size:12px;font-weight:700;color:var(--gn);">배당ETF + 연금 추가</div><div style="font-size:11px;color:var(--gm);">제2·3의 현금 흐름 완성 → 월 350만 원 목표 달성</div></div>
+        <div style="font-size:18px;font-weight:900;color:var(--gn);">✅</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭5: 실천 체크 -->
+<div class="pn" id="p5">
+  <div class="cd">
+    <div class="ct">🚀 지금 당장 실행할 5대 행동 강령</div>
+    <div class="al" id="al">
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>내 부동산 편중도 계산하기</strong><br>총 자산 중 부동산 비중이 70% 이상이라면 유동화 전략 즉시 검토</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>주택연금 상담 예약하기</strong><br>주택금융공사(1688-8114)에 연락해 내 주택 기준 월 수령액 확인</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>IRP·연금저축 연 900만 원 납입 시작</strong><br>50대부터 세액공제 한도 채워 납입 — 결코 늦지 않습니다</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>배당형 ETF 계좌 개설 및 자동 투자 설정</strong><br>소액이라도 시작해 배당 현금 흐름의 첫 씨앗을 심으세요</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>자영업자라면 사업 소득의 10~20% 분리 저축</strong><br>사업과 무관한 소득형 금융 자산 계좌를 별도로 운용하세요</div></div>
+    </div>
+    <div class="sc" id="as"><div class="sn" id="an">0/5</div><div class="sl" id="am">항목을 체크해 나가세요!</div></div>
+  </div>
+  <div class="cd">
+    <div class="ct">✅ 내 노후 준비 상태 자가 점검 (7문항)</div>
+    <div class="ck" id="ck">
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">내 총 자산 중 부동산 비중이 70% 미만으로 관리되고 있다.</div><span class="pr pr-r">핵심</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">매달 고정적으로 들어오는 금융 소득(배당·이자·연금)이 있다.</div><span class="pr pr-r">핵심</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">IRP 또는 연금저축에서 연 900만 원 세액공제 한도를 채우고 있다.</div><span class="pr pr-r">긴급</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">국민연금 외에 추가적인 현금 흐름 원천이 최소 1개 이상 있다.</div><span class="pr pr-o">중요</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">62세~68세 사이의 소득 절벽 기간에 대한 구체적인 대비책이 있다.</div><span class="pr pr-o">중요</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">주택연금 수령 조건과 예상 금액을 알고 있거나 확인할 계획이 있다.</div><span class="pr pr-b">확인</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">자영업자라면 사업 소득 외에 경영과 무관한 금융 자산을 별도로 운용하고 있다.</div><span class="pr pr-b">확인</span></div>
+    </div>
+    <div class="sc" id="cs"><div class="sn" id="cn">0</div><div class="sl" id="cl">/ 7문항 완료</div></div>
+  </div>
+  <a class="ba" href="https://blog.naver.com/nohu_nachimban" target="_blank">📝 더 자세한 노후 현금 흐름 전략은 노후나침반 블로그에서 →</a>
+</div>
+
+<script>
+function go(i){document.querySelectorAll('.tab').forEach((t,n)=>t.classList.toggle('on',n===i));document.querySelectorAll('.pn').forEach((p,n)=>p.classList.toggle('on',n===i));}
+
+function calcFlow(){
+  const w=parseFloat(document.getElementById('c1').value)||350;
+  const nps=parseFloat(document.getElementById('c2').value)||0;
+  const etc=parseFloat(document.getElementById('c3').value)||0;
+  const yrs=parseFloat(document.getElementById('c4').value)||30;
+  const income=nps+etc;
+  const gap=w-income;
+  const total=gap>0?gap*12*yrs:0;
+  document.getElementById('rF1').textContent=w+'만 원/월';
+  document.getElementById('rF2').textContent=income+'만 원/월';
+  document.getElementById('rF3').textContent=(gap>0?'-':'+')+(Math.abs(gap))+'만 원/월';
+  document.getElementById('rF4').textContent=total>0?total.toLocaleString()+'만 원':'필요 없음';
+  const v=document.getElementById('vF');
+  if(gap<=0){v.className='vrd vs';v.innerHTML='✅ 현재 수입이 희망 생활비를 커버합니다!';}
+  else if(gap<=100){v.className='vrd vw';v.innerHTML='⚠️ 월 '+gap+'만 원 부족. 배당ETF나 주택연금으로 보완하세요.';}
+  else{v.className='vrd vd';v.innerHTML='🚨 월 '+gap+'만 원 부족! 지금 당장 소득형 자산 설계가 필요합니다.';}
+  document.getElementById('rF').classList.add('on');
+}
+
+function calcRE(){
+  const r=parseFloat(document.getElementById('d1').value)||0;
+  const f=parseFloat(document.getElementById('d2').value)||0;
+  const o=parseFloat(document.getElementById('d3').value)||0;
+  const total=r+f+o;
+  if(!total){alert('자산 금액을 입력해 주세요.');return;}
+  const rp=(r/total*100).toFixed(1);
+  const fp=(f/total*100).toFixed(1);
+  document.getElementById('rR1').textContent=total.toLocaleString()+'만 원';
+  document.getElementById('rR2').textContent=rp+'%';
+  document.getElementById('rR3').textContent=fp+'%';
+  const barEl=document.getElementById('rRbar');
+  barEl.innerHTML='<div class="pbar-label"><span>부동산 비중</span><span style="color:'+(rp>70?'var(--rd)':'var(--gn)')+'">'+rp+'%</span></div><div class="pbar"><div class="pbar-fill" style="width:'+rp+'%;background:'+(rp>70?'linear-gradient(90deg,#e53e3e,#fc8181)':'linear-gradient(90deg,#2f855a,#68d391)')+'"></div></div>';
+  barEl.style.display='block';
+  const v=document.getElementById('vR');
+  if(rp>75){v.className='vrd vd';v.innerHTML='🚨 부동산 비중 '+rp+'%는 한국 평균(75.8%)과 유사합니다. 부동산 비중을 60% 이하로 낮추는 전략이 필요합니다.';}
+  else if(rp>60){v.className='vrd vw';v.innerHTML='⚠️ 부동산 비중이 다소 높습니다. 금융 자산 비중을 점진적으로 높여가세요.';}
+  else{v.className='vrd vs';v.innerHTML='✅ 비교적 균형 잡힌 자산 구성입니다! 소득형 금융 자산 비중을 더 높이면 완벽합니다.';}
+  document.getElementById('rR').classList.add('on');
+}
+
+function calcHR(){
+  const h=parseFloat(document.getElementById('h1').value)||0;
+  const age=parseFloat(document.getElementById('h2').value)||65;
+  if(!h){alert('주택 공시가격을 입력해 주세요.');return;}
+  // 주택연금 간이 추정 (실제는 주택금융공사 기준 적용)
+  const ageBonus=(age-55)*0.0015;
+  const baseRate=0.0022+ageBonus;
+  const monthly=Math.round(h*baseRate);
+  document.getElementById('rH1').textContent=h.toLocaleString()+'만 원';
+  document.getElementById('rH2').textContent=age+'세';
+  document.getElementById('rHr').textContent='약 '+monthly.toLocaleString()+'만 원/월';
+  const v=document.getElementById('vH');
+  v.className='vrd vw';
+  v.innerHTML='📌 이 금액은 참고용 추정치입니다. 정확한 금액은 주택금융공사(1688-8114) 또는 HF 홈페이지에서 확인하세요.';
+  document.getElementById('rH').classList.add('on');
+}
+
+function ta(el){el.classList.toggle('on');el.querySelector('.ac').textContent=el.classList.contains('on')?'✓':'';const d=document.querySelectorAll('#al .ai.on').length;document.getElementById('as').style.display='block';document.getElementById('an').textContent=d+'/5';const m=['항목을 하나씩 체크해 나가세요!','첫 발을 내디뎠습니다!','잘 하고 계십니다!','절반 이상 완료!','거의 다 왔습니다!','🎉 5대 강령 완료! 든든한 노후를 향해 출발!'];document.getElementById('am').textContent=m[d];}
+function tc(el){el.classList.toggle('on');el.querySelector('.cb2').textContent=el.classList.contains('on')?'✓':'';const d=document.querySelectorAll('#ck .ci2.on').length;const s=document.getElementById('cs');s.style.display=d>0?'block':'none';document.getElementById('cn').textContent=d;const m=['','/ 7','/ 7','/ 7 — 절반 완료!','/ 7','/ 7','/ 7 — 거의 완성!','/ 7 — 완벽한 노후 준비! 🎉'];document.getElementById('cl').textContent=m[d]||'/ 7문항 완료';}
+</script>
+</body>
+</html>
